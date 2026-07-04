@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Noto Serif SC", serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color-scheme: dark;
+  color: #e8e4d4;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #060912;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(232, 228, 212, 0.5), transparent),
+    radial-gradient(1px 1px at 60px 90px, rgba(232, 228, 212, 0.3), transparent),
+    radial-gradient(1px 1px at 130px 40px, rgba(232, 228, 212, 0.4), transparent),
+    radial-gradient(2px 2px at 200px 120px, rgba(95, 184, 168, 0.25), transparent),
+    radial-gradient(1px 1px at 280px 200px, rgba(232, 228, 212, 0.3), transparent),
+    radial-gradient(circle at 18% 22%, rgba(95, 184, 168, 0.08), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(200, 57, 44, 0.05), transparent 45%),
+    linear-gradient(180deg, #060912 0%, #0a0e1a 100%);
+  background-size: 320px 240px, 320px 240px, 320px 240px, 320px 240px, 320px 240px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2f7d70 0%, #1a2236 100%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5fb8a8 0%, #252f47 100%);
+}
+
+@layer components {
+  /* 卷轴卡片 */
+  .scroll-card {
+    @apply relative rounded-lg border border-jade-900/40 bg-ink-800/60 backdrop-blur-sm;
+    background-image:
+      linear-gradient(180deg, rgba(17, 23, 38, 0.85) 0%, rgba(10, 14, 26, 0.85) 100%),
+      radial-gradient(circle at 50% 0%, rgba(95, 184, 168, 0.05), transparent 60%);
+    box-shadow:
+      0 0 0 1px rgba(95, 184, 168, 0.05),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* 印章按钮 */
+  .seal-btn {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 font-serif text-sm font-medium transition-all duration-200 select-none;
+    background: linear-gradient(135deg, #a82e22 0%, #c8392c 50%, #86241a 100%);
+    color: #f7f4ea;
+    border: 1px solid rgba(247, 244, 234, 0.15);
+    box-shadow:
+      0 2px 8px rgba(200, 57, 44, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .seal-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      0 4px 14px rgba(200, 57, 44, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .seal-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .seal-btn:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+
+  /* 玉牌按钮 */
+  .jade-btn {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 font-serif text-sm font-medium transition-all duration-200 select-none;
+    background: linear-gradient(135deg, #2f7d70 0%, #3f9e8c 50%, #266459 100%);
+    color: #f7f4ea;
+    border: 1px solid rgba(95, 184, 168, 0.3);
+    box-shadow:
+      0 2px 8px rgba(47, 125, 112, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .jade-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      0 4px 14px rgba(95, 184, 168, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .jade-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .jade-btn:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+
+  /* 幽影按钮 */
+  .ghost-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-moon-500/30 bg-ink-700/40 px-4 py-2 font-serif text-sm text-moon-100 transition-all duration-200 hover:bg-ink-600/60 hover:border-moon-300/50;
+  }
+
+  /* 品阶色 */
+  .grade-white {
+    @apply text-moon-100 border-moon-400/40;
+  }
+  .grade-green {
+    @apply text-jade-300 border-jade-400/40;
+  }
+  .grade-blue {
+    @apply text-sky-300 border-sky-400/40;
+  }
+  .grade-purple {
+    @apply text-fuchsia-300 border-fuchsia-400/40;
+  }
+  .grade-gold {
+    @apply text-gold-300 border-gold-300/50;
+  }
+
+  /* 危险标识 */
+  .risk-low {
+    @apply text-jade-300 bg-jade-900/30 border-jade-700/40;
+  }
+  .risk-mid {
+    @apply text-gold-300 bg-gold-900/30 border-gold-700/40;
+  }
+  .risk-high {
+    @apply text-cinnabar-300 bg-cinnabar-900/30 border-cinnabar-700/40;
+  }
+}
+
+@layer utilities {
+  .text-glow-jade {
+    text-shadow: 0 0 12px rgba(95, 184, 168, 0.6);
+  }
+  .text-glow-gold {
+    text-shadow: 0 0 12px rgba(212, 167, 68, 0.6);
+  }
+  .text-glow-cinnabar {
+    text-shadow: 0 0 12px rgba(200, 57, 44, 0.6);
+  }
+  .ink-divider {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(95, 184, 168, 0.4),
+      transparent
+    );
+    height: 1px;
+  }
+}
